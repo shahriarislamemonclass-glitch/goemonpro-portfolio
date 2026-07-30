@@ -1,0 +1,514 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-white/[0.08];
+  }
+
+  html {
+    scroll-behavior: smooth;
+    accent-color: #ff0033;
+    background-color: #000000;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  body {
+    @apply bg-bg text-white font-body antialiased;
+    background-color: #000000;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: #c4002b;
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff0033, #3a000e);
+    border-radius: 999px;
+    border: 2px solid #000000;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff3355;
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #ff0033 #000000;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #ff3355;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Premium white pointer + thin neon crimson outline — native CSS cursor,
+     zero JS, zero lag. Larger variant on interactive elements. */
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDMwIDMwIj4KPGRlZnM+CjxmaWx0ZXIgaWQ9ImciPgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxLjMiIHJlc3VsdD0iYmwiLz4KPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJibCIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT4KPC9maWx0ZXI+CjwvZGVmcz4KPHBhdGggZD0iTTMgMkMzIDIgMyAyNCA4IDE5IDEyIDI4IDE2IDI2IDEzIDE4IDE5LjUgMTggMyAyWiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZmYwMDMzIiBzdHJva2Utd2lkdGg9IjEuMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsdGVyPSJ1cmwoI2cpIi8+Cjwvc3ZnPg==") 2 2, auto;
+    }
+
+    a,
+    button,
+    [role="button"],
+    input,
+    textarea,
+    select,
+    summary,
+    label,
+    .cursor-hover {
+      cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNCIgaGVpZ2h0PSIzNCIgdmlld0JveD0iMCAwIDM0IDM0Ij4KPGRlZnM+CjxmaWx0ZXIgaWQ9ImcyIj4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMS44IiByZXN1bHQ9ImJsdXIiLz4KPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJibCIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT4KPC9maWx0ZXI+CjwvZGVmcz4KPHBhdGggZD0iTTMuNCAyLjNMMy40IDI3LjhMOS44IDIyLjNMMTMuOSAzMS40TDE4IDI5LjZMMTMuOCAyMC41TDIxLjYgMjAuNUwzLjQgMi4zWiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZmYwMDMzIiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsdGVyPSJ1cmwoI2cyKSIvPgo8L3N2Zz4=") 2 2, pointer;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-2xl backdrop-saturate-150 border border-white/[0.08];
+    background: rgba(255, 255, 255, 0.025);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+      0 0 0 1px rgba(255, 0, 51, 0.08);
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl transition-all duration-500 relative overflow-hidden;
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.045) 0%,
+      rgba(255, 0, 51, 0.025) 40%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+    border: 1px solid rgba(255, 0, 51, 0.35);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 0 0 1px rgba(255, 0, 51, 0.22),
+      0 0 40px rgba(255, 0, 51, 0.18),
+      0 0 90px rgba(255, 0, 51, 0.08),
+      0 24px 70px rgba(0, 0, 0, 0.75);
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.35) 0%,
+      transparent 25%,
+      transparent 65%,
+      rgba(255, 0, 51, 0.75) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.85;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  .glass-card:hover {
+    @apply -translate-y-1;
+    border-color: rgba(255, 0, 51, 0.65);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+      0 0 0 1.5px rgba(255, 0, 51, 0.55),
+      0 0 60px rgba(255, 0, 51, 0.45),
+      0 0 130px rgba(255, 0, 51, 0.2),
+      0 32px 80px rgba(0, 0, 0, 0.8);
+  }
+
+  .glass-card:hover::before {
+    opacity: 1;
+  }
+
+  .sweep {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      100deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.12) 50%,
+      transparent 75%
+    );
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .glass-card:hover .sweep,
+  .group:hover .sweep {
+    transform: translateX(100%);
+  }
+
+  .section-padding {
+    @apply px-4 xs:px-5 sm:px-10 lg:px-20 py-16 xs:py-20 sm:py-32 lg:py-40;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs sm:text-sm tracking-[0.28em] uppercase text-ruby-glow font-medium text-glow-ruby;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-1.5 rounded-full px-6 py-3 font-display font-semibold text-white text-[13px] xs:text-sm sm:gap-2 sm:px-7 sm:py-3.5 sm:text-base hover:-translate-y-0.5 hover:scale-[1.015] active:translate-y-0 active:scale-[0.98] overflow-hidden;
+    background: linear-gradient(180deg, #ff0033 0%, #c4002b 45%, #8b0018 100%);
+    border: 1px solid rgba(255, 80, 100, 0.7);
+    box-shadow:
+      0 0 50px rgba(255, 0, 51, 0.65),
+      0 0 100px rgba(255, 0, 51, 0.25),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+      inset 0 -2px 0 0 rgba(0, 0, 0, 0.3),
+      0 16px 40px rgba(0, 0, 0, 0.6);
+    will-change: transform, box-shadow;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    transition-property: transform, box-shadow, border-color;
+    transition-duration: 450ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 65%
+    );
+    background-size: 220% 100%;
+    animation: shimmer 3.5s linear infinite;
+    pointer-events: none;
+  }
+
+  .btn-primary:hover {
+    border-color: rgba(255, 120, 140, 0.9);
+    box-shadow:
+      0 0 80px rgba(255, 0, 51, 0.85),
+      0 0 160px rgba(255, 0, 51, 0.35),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.3),
+      inset 0 -2px 0 0 rgba(0, 0, 0, 0.3),
+      0 22px 55px rgba(0, 0, 0, 0.65);
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 72%
+    );
+    background-size: 200% 100%;
+    background-position: 150% 0;
+    transition: background-position 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover::after {
+    background-position: -50% 0;
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center gap-1.5 rounded-full glass px-6 py-3 font-display font-semibold text-white text-[13px] xs:text-sm sm:gap-2 sm:px-7 sm:py-3.5 sm:text-base hover:-translate-y-0.5 hover:scale-[1.015] active:translate-y-0 active:scale-[0.98] overflow-hidden;
+    border-color: rgba(255, 0, 51, 0.3);
+    will-change: transform, box-shadow;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    transition-property: transform, box-shadow, border-color, background-color;
+    transition-duration: 450ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255, 0, 51, 0.55);
+    background: rgba(255, 0, 51, 0.06);
+    box-shadow:
+      0 0 45px rgba(255, 0, 51, 0.3),
+      0 14px 35px rgba(0, 0, 0, 0.5);
+  }
+
+  .btn-secondary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    background-position: 150% 0;
+    transition: background-position 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-secondary:hover::after {
+    background-position: -50% 0;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-chrome-silver to-ink-muted;
+  }
+
+  .text-chrome-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      115deg,
+      #7a8088 8%,
+      #ffffff 32%,
+      #c8ced8 52%,
+      #ffffff 72%,
+      #7a8088 92%
+    );
+  }
+
+  .text-glow-ruby {
+    text-shadow:
+      0 0 20px rgba(255, 0, 51, 0.7),
+      0 0 50px rgba(255, 0, 51, 0.35),
+      0 0 90px rgba(255, 0, 51, 0.12);
+  }
+
+  .neon-frame {
+    box-shadow:
+      0 0 0 2px rgba(255, 0, 51, 0.65),
+      0 0 35px rgba(255, 0, 51, 0.55),
+      0 0 90px rgba(255, 0, 51, 0.25),
+      0 0 160px rgba(255, 0, 51, 0.1);
+  }
+}
+
+@layer utilities {
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+}
+
+/* ==========================================================================
+   GPU-composited ambient/decorative animations.
+   These replace what used to be Framer-Motion-driven `animate={{ ... }}`
+   loops on purely decorative background elements. Framer Motion updates
+   these via JS on every frame (requestAnimationFrame + React), which competes
+   with the main thread for scroll handling, image decode, and font swap —
+   the root cause of the mobile jank/flicker during load. Native CSS
+   `@keyframes` run on the browser's own compositor timeline, are paused
+   automatically when off-screen, and never block or get blocked by JS.
+   Every keyframe below reproduces the exact same values/timing/easing as
+   the original Framer Motion `animate` prop it replaces, so the visual
+   result is unchanged — only the execution engine differs.
+   ========================================================================== */
+@layer utilities {
+  .gpu-anim { transform: translateZ(0); will-change: transform, opacity; }
+
+  @keyframes ambFlareThin { 0%, 100% { opacity: 0.25; transform: scaleX(0.88); } 50% { opacity: 0.75; transform: scaleX(1.06); } }
+  .anim-amb-flare-thin { animation: ambFlareThin 7s ease-in-out infinite; }
+
+  @keyframes ambFlareWide { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.55; } }
+  .anim-amb-flare-wide { animation: ambFlareWide 7s ease-in-out infinite; animation-delay: 0.3s; }
+
+  @keyframes ambFloorGlow { 0%, 100% { opacity: 0.4; transform: scaleX(0.95); } 50% { opacity: 0.75; transform: scaleX(1.05); } }
+  .anim-amb-floor-glow { animation: ambFloorGlow 6s ease-in-out infinite; }
+
+  @keyframes ambBeamLeft { 0%, 100% { opacity: 0.35; transform: translateX(0); } 50% { opacity: 0.85; transform: translateX(30px); } }
+  .anim-amb-beam-left { animation: ambBeamLeft 10s ease-in-out infinite; }
+
+  @keyframes ambBeamRight { 0%, 100% { opacity: 0.3; transform: translateX(0); } 50% { opacity: 0.75; transform: translateX(-25px); } }
+  .anim-amb-beam-right { animation: ambBeamRight 12s ease-in-out infinite; animation-delay: 2s; }
+
+  @keyframes ambOrbLeft { 0%, 100% { opacity: 0.5; transform: translate(0, 0); } 50% { opacity: 0.9; transform: translate(60px, 40px); } }
+  .anim-amb-orb-left { animation: ambOrbLeft 20s ease-in-out infinite; }
+
+  @keyframes ambOrbRight { 0%, 100% { opacity: 0.4; transform: translate(0, 0); } 50% { opacity: 0.8; transform: translate(-50px, 45px); } }
+  .anim-amb-orb-right { animation: ambOrbRight 22s ease-in-out infinite; animation-delay: 3s; }
+
+  @keyframes ambOrbBottom { 0%, 100% { opacity: 0.35; transform: translateX(0); } 50% { opacity: 0.7; transform: translateX(35px); } }
+  .anim-amb-orb-bottom { animation: ambOrbBottom 18s ease-in-out infinite; animation-delay: 1.5s; }
+
+  @keyframes ambHotLeft { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+  .anim-amb-hot-left { animation: ambHotLeft 5.5s ease-in-out infinite; }
+
+  @keyframes ambHotRight { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.95; transform: scale(1.15); } }
+  .anim-amb-hot-right { animation: ambHotRight 6.5s ease-in-out infinite; animation-delay: 1.8s; }
+
+  @keyframes ambHotBottom { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.12); } }
+  .anim-amb-hot-bottom { animation: ambHotBottom 7s ease-in-out infinite; animation-delay: 3s; }
+
+  @keyframes ambSweep { 0% { transform: translateX(-40%); } 100% { transform: translateX(40%); } }
+  .anim-amb-sweep { animation: ambSweep 14s ease-in-out infinite alternate; }
+
+  /* Hero */
+  @keyframes heroFlare { 0%, 100% { opacity: 0.3; transform: translateX(-50%) scaleX(0.9); } 50% { opacity: 0.8; transform: translateX(-50%) scaleX(1.08); } }
+  .anim-hero-flare { animation: heroFlare 5s ease-in-out infinite; }
+
+  @keyframes heroCore { 0%, 100% { opacity: 0.65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.15); } }
+  .anim-hero-core { animation: heroCore 3.5s ease-in-out infinite; }
+
+  @keyframes heroAura { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+  .anim-hero-aura { animation: heroAura 4.5s ease-in-out infinite; }
+
+  @keyframes heroSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .anim-hero-spin { animation: heroSpin 18s linear infinite; }
+
+  @keyframes heroHalo { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 0.75; transform: scale(1.08); } }
+  .anim-hero-halo { animation: heroHalo 5s ease-in-out infinite; }
+
+  @keyframes heroRing1 { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+  .anim-hero-ring1 { animation: heroRing1 4.5s ease-in-out infinite; }
+
+  @keyframes heroRing2 { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+  .anim-hero-ring2 { animation: heroRing2 3.5s ease-in-out infinite; }
+
+  @keyframes heroRing3 { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  .anim-hero-ring3 { animation: heroRing3 2.8s ease-in-out infinite; animation-delay: 0.5s; }
+
+  @keyframes heroRing4 { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+  .anim-hero-ring4 { animation: heroRing4 2.2s ease-in-out infinite; animation-delay: 0.9s; }
+
+  @keyframes heroWave { 0% { opacity: 0.65; transform: scale(0.8); } 100% { opacity: 0; transform: scale(1.35); } }
+  .anim-hero-wave1 { animation: heroWave 3.2s ease-out infinite; }
+  .anim-hero-wave2 { animation: heroWave 3.2s ease-out infinite; animation-delay: 1.6s; }
+
+  @keyframes heroWave2 { 0% { opacity: 0.5; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.25); } }
+  .anim-hero-wave3 { animation: heroWave2 3.2s ease-out infinite; animation-delay: 0.8s; }
+
+  @keyframes heroLogoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .anim-hero-logo-float { animation: heroLogoFloat 5.5s ease-in-out infinite; }
+
+  @keyframes heroLogoBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+  .anim-hero-logo-breathe { animation: heroLogoBreathe 4s ease-in-out infinite; }
+
+  @keyframes heroEnergyOverlay { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.35; } }
+  .anim-hero-energy-overlay { animation: heroEnergyOverlay 3s ease-in-out infinite; }
+
+  @keyframes heroFloorGlow { 0%, 100% { opacity: 0.45; transform: translateX(-50%) scaleX(0.92); } 50% { opacity: 0.85; transform: translateX(-50%) scaleX(1.06); } }
+  .anim-hero-floor-glow { animation: heroFloorGlow 4.5s ease-in-out infinite; }
+
+  /* Shared glow-pulse box-shadow animation (Pricing highlight card + Reviews frame) */
+  @keyframes glowPulseStrong {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255,0,51,0.65), 0 0 55px rgba(255,0,51,0.5), 0 0 130px rgba(255,0,51,0.25); }
+    50% { box-shadow: 0 0 0 2px rgba(255,51,85,0.9), 0 0 85px rgba(255,0,51,0.7), 0 0 180px rgba(255,0,51,0.35); }
+  }
+  .anim-glow-pulse-strong { animation: glowPulseStrong 4s ease-in-out infinite; }
+
+  @keyframes glowPulseCard {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255,0,51,0.6), 0 0 50px rgba(255,0,51,0.45); }
+    50% { box-shadow: 0 0 0 2px rgba(255,51,85,0.85), 0 0 80px rgba(255,0,51,0.65); }
+  }
+  .anim-glow-pulse-card { animation: glowPulseCard 4s ease-in-out infinite; }
+
+  @keyframes badgePulse { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.05); } }
+  .anim-badge-pulse { animation: badgePulse 3s ease-in-out infinite; }
+
+  @keyframes topGlowPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+  .anim-top-glow-pulse { animation: topGlowPulse 4s ease-in-out infinite; }
+
+  /* Footer */
+  @keyframes footerAmbientGlow { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+  .anim-footer-glow { animation: footerAmbientGlow 6s ease-in-out infinite; }
+
+  @keyframes footerLogoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .anim-footer-logo-float { animation: footerLogoFloat 5s ease-in-out infinite; }
+
+  /* About */
+  @keyframes aboutPortraitFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  .anim-about-portrait-float { animation: aboutPortraitFloat 7s ease-in-out infinite; }
+
+  /* On mobile, reduce compositing cost of the heaviest blurred layers
+     without removing them — smaller blur radius = far cheaper per-frame
+     paint on constrained mobile GPUs. Desktop (>=768px) is untouched. */
+  @media (max-width: 767px) {
+    .amb-blur-140 { filter: blur(90px); }
+    .amb-blur-130 { filter: blur(85px); }
+    .amb-blur-120 { filter: blur(75px); }
+    .amb-blur-110 { filter: blur(70px); }
+    .amb-blur-100 { filter: blur(65px); }
+
+    /* ---- Flicker/jank fixes for mobile only. Desktop (>=768px) is
+       completely untouched — every rule below is scoped to this same
+       media query as the blur reduction above. ----
+
+       Root causes addressed:
+       1. box-shadow keyframe animations force a full repaint every
+          frame (box-shadow is not compositor-accelerated like transform
+          /opacity). Combined with backdrop-blur underneath, this was
+          the main source of visible "blinking" on the Pricing highlight
+          card and the Reviews frame on phones. Frozen to a static glow.
+       2. The primary button's shimmer sheen animates background-position
+          forever, which also forces a repaint every frame — this was
+          the "Order on Fiverr button flickers" bug. It now plays once
+          on load instead of looping, so the premium sheen still shows
+          but the continuous repaint is gone.
+       3. Reducing the number of concurrently-animating decorative
+          background layers lowers cumulative GPU/compositing load on
+          weaker mobile chipsets, which is what turned smooth pulsing
+          into visible stutter/flicker in the first place. */
+
+    .anim-glow-pulse-strong {
+      animation: none;
+      box-shadow: 0 0 0 2px rgba(255, 0, 51, 0.75), 0 0 65px rgba(255, 0, 51, 0.55),
+        0 0 150px rgba(255, 0, 51, 0.28);
+    }
+    .anim-glow-pulse-card {
+      animation: none;
+      box-shadow: 0 0 0 2px rgba(255, 0, 51, 0.7), 0 0 60px rgba(255, 0, 51, 0.5);
+    }
+
+    .btn-primary::before {
+      animation: shimmer 1.6s ease-out 1;
+    }
+
+    .anim-amb-beam-left,
+    .anim-amb-beam-right,
+    .anim-amb-hot-left,
+    .anim-amb-hot-right,
+    .anim-amb-hot-bottom,
+    .anim-amb-sweep,
+    .anim-amb-orb-bottom {
+      animation: none;
+    }
+
+    .anim-hero-wave1,
+    .anim-hero-wave2,
+    .anim-hero-wave3,
+    .anim-hero-ring3,
+    .anim-hero-ring4 {
+      animation: none;
+    }
+  }
+}
